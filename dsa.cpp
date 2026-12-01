@@ -6013,3 +6013,26 @@ public:
         return count;
     }
 };
+
+
+4125. Find the Mirror Exception
+class Solution {
+public:
+    int findMirrorException(vector<int>& nums) {
+        unordered_map<int,int>mpp;
+        int ans = -1;
+        for(int i = 0;i < nums.size();i++){
+            mpp[nums[i]]++;
+        }
+        for(auto it:mpp){
+            int num=it.first;
+            int revnum = 0;
+            while(num>0){
+                revnum = revnum*10+num%10;
+                num/=10;
+            }
+            if(mpp.find(revnum)==mpp.end()) ans=it.first;
+        }
+        return ans;
+    }
+};
