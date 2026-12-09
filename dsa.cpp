@@ -6112,3 +6112,24 @@ public:
         return nums;
     }
 };
+
+
+2643. Row With Maximum Ones leetcode
+class Solution {
+public:
+    vector<int> rowAndMaximumOnes(vector<vector<int>>& mat) {
+        int m = mat.size();
+        int n = mat[0].size();
+        int maxmCount = 0;
+        int index = 0;
+        for(int i = 0;i < m;i++){
+            sort(mat[i].begin(), mat[i].end());
+            int countOnes = mat[i].end() - lower_bound(mat[i].begin(),mat[i].end(),1);
+            if(countOnes > maxmCount){
+                maxmCount = countOnes;
+                index = i;
+            }
+        }
+        return {index,maxmCount};
+    }
+};
