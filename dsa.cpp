@@ -6152,3 +6152,27 @@ public:
         return ans;
     }
 };
+
+771. Jewels and Stones
+class Solution {
+public:
+    int numJewelsInStones(string jewels, string stones) {
+        int count = 0;
+        unordered_map<int,int>mpp1;
+        unordered_map<int,int>mpp2;
+        int n1 = jewels.size();
+        int n2 = stones.size();
+        for(int i = 0;i < n1;i++){
+            mpp1[jewels[i]]++;
+        }
+        for(int i = 0;i < n2;i++){
+            mpp2[stones[i]]++;
+        }
+        for(auto it:mpp1){
+            if(mpp2.find(it.first)!= mpp2.end()) {
+                count += mpp2[it.first];
+            }
+        }
+        return count;
+    }    
+};
